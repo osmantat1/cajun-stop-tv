@@ -7,7 +7,7 @@ var URUNLER = {
   "04": { ad: ["CAJUN 2'Lİ", "KLASİK MENÜ"],    fiyat: "450", gorsel: "04-cajun-2li-klasik-menu.webp", icerik: ["2 TAVUK BURGER", "4 TAVUK PARÇASI", "4 PEYNİR ÇUBUĞU", "4 SOĞAN HALKASI", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] },
   "05": { ad: ["CAJUN 4'LÜ", "KLASİK MENÜ"],    fiyat: "600", gorsel: "05-cajun-4lu-klasik-menu.webp", icerik: ["4 TAVUK BURGER", "BÜYÜK PATATES", "8 NUGGET", "8 SOĞAN HALKASI", "4 KETÇAP & 4 MAYONEZ", "4 GURME SOS", "1 LT İÇECEK"] },
   "06": { ad: ["CAJUN 4'LÜ", "KARIŞIK MENÜ"],   fiyat: "600", gorsel: "06-cajun-4lu-karisik-menu.webp", icerik: ["2 TAVUK BURGER", "2 CAJUN TAVUK DÜRÜM", "BÜYÜK PATATES", "8 NUGGET", "8 SOĞAN HALKASI", "4 KETÇAP & 4 MAYONEZ", "4 GURME SOS", "1 LT İÇECEK"] },
-  "07": { ad: ["CAJUN ETLİ", "MENÜ"],           fiyat: "300", gorsel: "07-cajun-etli-menu.webp", icerik: ["BURGER KÖFTESİ", "PATATES", "3 SOS", "İÇECEK"] },
+  "07": { ad: ["CAJUN ET", "MENÜ"],             fiyat: "300", gorsel: "07-cajun-etli-menu.webp", icerik: ["BURGER KÖFTESİ", "PATATES", "3 SOS", "İÇECEK"] },
   "08": { ad: ["CAJUN LÜKS", "MENÜ"],           fiyat: "340", gorsel: "08-cajun-luks-menu.webp", icerik: ["BURGER KÖFTESİ", "CHEDDAR PEYNİR", "PATATES", "3 SOS", "İÇECEK"] },
   "13": { ad: ["CAJUN", "DÜRÜM"],               fiyat: "90",  gorsel: "13-cajun-durum.webp", icerik: [] },
   "14": { ad: ["TAVUK", "BURGER"],              fiyat: "90",  gorsel: "14-tavuk-burger.webp", icerik: [] },
