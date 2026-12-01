@@ -22,7 +22,7 @@
       (u.icerik && u.icerik.length ? '<div class="icerik' + (u.icerik.join("").length > 70 ? " uzun" : "") + '">' + u.icerik.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" : "") + "</div>" +
       '<div class="fiyat"><span>' + u.fiyat + "<small>₺</small></span></div></div>";
   }
-  var sayfalar = EKRANLAR[no], html = "";
+  var sayfalar = EKRANLAR[no].map(function (p) { return p.filter(function (id) { return URUNLER[id]; }); }), html = "";   // tanımsız ürün atlanır
   for (var i = 0; i < sayfalar.length; i++)
     html += '<div class="sayfa' + (i ? "" : " acik") + '">' + sayfalar[i].map(satir).join("") + "</div>";
   sahne.innerHTML = html;

@@ -22,10 +22,10 @@ var URUNLER = {
 };
 // Ekran -> sayfalar. Bir ekranda birden çok sayfa varsa DONUS_SANIYE'de bir sırayla döner.
 var EKRANLAR = {
-  "1": [["01", "02", "03"]],
-  "2": [["04", "05", "06"]],
-  "3": [["07", "08", "13"]],
-  "4": [["14", "15", "16"]],
-  "5": [["17", "18", "19"], ["20", "21", "22"]]
+  "1": [["13", "02", "06"]],
+  "2": [["STOP-ET", "07", "08"]],   // STOP-ET: Stop Et Menü; ad/fiyat/görsel gelince URUNLER'e eklenecek
+  "3": [["01", "04", "05"]],
+  "4": [["17", "15", "18"]],
+  "5": [["20", "21", "22"]]
 };
 var DONUS_SANIYE = 12;

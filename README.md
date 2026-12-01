@@ -4,7 +4,7 @@ Samsung TV tarayıcısında tam ekran açılan menü ekranları (16:9, ekran ba�
 
 ## Adresler
 - Ekran seçimi: `https://cajun.osmantat.com.tr/` (Netlify; yedek: osmantat1.github.io/cajun-stop-tv)
-- Ekranlar: `cajun.osmantat.com.tr/1/` … `/5/` (5. ekran iki sayfa arasında 12 sn'de bir döner)
+- Ekranlar: `cajun.osmantat.com.tr/1/` … `/5/` (bir ekrana birden çok sayfa verilirse 12 sn arayla döner)
 
 ## Fiyat / ürün güncelleme
 Yalnız `menu.js` düzenlenir; `netlify deploy --prod --dir . --site 0307eafb-d1b6-4d3f-a70b-7a677e4d2dc3` ile yayına alınır, GitHub'a da pushlanır. Açık TV'ler 10 dakika içinde kendiliğinden yenilenir.
