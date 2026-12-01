@@ -18,12 +18,13 @@ var URUNLER = {
   "19": { ad: ["CAJUN KLASİK", "SEPET MENÜ"],   fiyat: "225", gorsel: "19-cajun-klasik-sepet-menu.webp", icerik: ["6 PARÇA TAVUK", "PATATES", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
   "20": { ad: ["CAJUN KLASİK", "KANAT MENÜ"],   fiyat: "250", gorsel: "20-cajun-klasik-kanat-menu.webp", icerik: ["10 TEK KANAT", "PATATES", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
   "21": { ad: ["CAJUN 2'Lİ", "KANAT MENÜ"],     fiyat: "450", gorsel: "21-cajun-2li-kanat-menu.webp", icerik: ["20 TEK KANAT", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] },
+  "47": { ad: ["STOP ET", "MENÜ"],              fiyat: "300", gorsel: "47-stop-et-menu.webp", icerik: ["TAVUK + KÖFTE BURGER", "PATATES", "CHEDDAR", "SARIMSAKLI MAYONEZ & BARBEKÜ", "İÇECEK"] },
   "22": { ad: ["CAJUN LÜKS", "KOVA"],           fiyat: "425", gorsel: "22-cajun-luks-kova.webp", icerik: ["10 TEK KANAT", "5 PARÇA TAVUK", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] }
 };
 // Ekran -> sayfalar. Bir ekranda birden çok sayfa varsa DONUS_SANIYE'de bir sırayla döner.
 var EKRANLAR = {
   "1": [["13", "02", "06"]],
-  "2": [["STOP-ET", "07", "08"]],   // STOP-ET: Stop Et Menü; ad/fiyat/görsel gelince URUNLER'e eklenecek
+  "2": [["47", "07", "08"]],
   "3": [["01", "04", "05"]],
   "4": [["15", "17", "18"]],
   "5": [["20", "21", "22"]]
