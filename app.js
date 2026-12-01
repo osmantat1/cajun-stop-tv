@@ -18,7 +18,7 @@
   function satir(id) {
     var u = URUNLER[id], uzun = Math.max(u.ad[0].length, u.ad[1].length);
     return '<div class="row"><div class="img"><img src="' + KOK + "img/" + u.gorsel + '"></div>' +
-      '<div class="ad" style="font-size:' + (uzun <= 12 ? 104 : uzun <= 13 ? 92 : 84) + 'px">' + u.ad[0] + "<br>" + u.ad[1] + "</div>" +
+      '<div class="ad" style="font-size:' + (uzun <= 11 ? 104 : uzun <= 13 ? 94 : 84) + 'px">' + u.ad[0] + "<br>" + u.ad[1] + "</div>" +
       '<div class="fiyat"><span>' + u.fiyat + "<small>₺</small></span></div></div>";
   }
   var sayfalar = EKRANLAR[no], html = "";

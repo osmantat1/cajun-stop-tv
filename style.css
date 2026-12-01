@@ -12,7 +12,7 @@ body{font-family:Barlow,sans-serif}
 .img{width:620px;height:320px;flex:none;display:flex;align-items:center;justify-content:center;position:relative}
 .img:before{content:"";position:absolute;width:520px;height:250px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,225,170,.55),rgba(255,225,170,0))}
 .img img{max-width:100%;max-height:100%;position:relative;filter:drop-shadow(0 14px 18px rgba(90,30,0,.35))}
-.ad{flex:1;padding-left:40px;white-space:nowrap;color:#fff;font-weight:900;font-style:italic;line-height:.95;letter-spacing:-1px;text-shadow:0 5px 0 #b44700}
+.ad{flex:1;padding-left:40px;white-space:nowrap;padding-right:24px;color:#fff;font-weight:900;font-style:italic;line-height:.95;letter-spacing:-1px;text-shadow:0 5px 0 #b44700}
 .fiyat{flex:none;width:450px;text-align:center;background:#fff;border-radius:26px;padding:6px 46px 14px;box-shadow:0 10px 0 #b44700,0 18px 30px rgba(80,30,0,.25)}
 .fiyat span{font-weight:900;font-style:italic;font-size:170px;letter-spacing:-5px;color:#E85D00;line-height:1}
 .fiyat small{font-size:110px;margin-left:6px}
