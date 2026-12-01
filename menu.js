@@ -25,7 +25,7 @@ var EKRANLAR = {
   "1": [["13", "02", "06"]],
   "2": [["STOP-ET", "07", "08"]],   // STOP-ET: Stop Et Menü; ad/fiyat/görsel gelince URUNLER'e eklenecek
   "3": [["01", "04", "05"]],
-  "4": [["17", "15", "18"]],
+  "4": [["15", "17", "18"]],
   "5": [["20", "21", "22"]]
 };
 var DONUS_SANIYE = 12;
