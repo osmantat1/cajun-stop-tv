@@ -61,6 +61,11 @@
       var en = ad[i].parentNode.offsetWidth - 70;
       while (ad[i].offsetWidth > en && p > 30) ad[i].style.fontSize = --p + "px";
     }
+    var ic = sahne.querySelectorAll(".altili .k-icerik");   // altılıda uzun içerik: en uzun satır ve toplam yükseklik sığana kadar küçült
+    for (var j = 0; j < ic.length; j++) {
+      var b = 31, sag = ic[j].parentNode, fiyat = sag.querySelector(".k-fiyat"); ic[j].style.fontSize = b + "px";
+      while (b > 20 && (ic[j].scrollWidth > sag.clientWidth || ic[j].offsetHeight + fiyat.offsetHeight + 18 > sag.clientHeight)) ic[j].style.fontSize = --b + "px";
+    }
   }
   var duzen = EKRANLAR[no], videolu = !!duzen.video;
   var sayfalar = videolu ? [] : duzen.map(function (p) { return p.filter(function (id) { return URUNLER[id]; }); }), html = "";   // tanımsız ürün atlanır

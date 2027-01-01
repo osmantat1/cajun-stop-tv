@@ -17,18 +17,36 @@ var URUNLER = {
   "18": { ad: ["CAJUN 2'Lİ", "SANDVİÇ MENÜ"],   fiyat: "250", gorsel: "18-cajun-2li-sandvic-menu.webp", icerik: ["2 SANDVİÇ", "PATATES", "KETÇAP & MAYONEZ", "İÇECEK"] },
   "19": { ad: ["CAJUN KLASİK", "SEPET MENÜ"],   fiyat: "225", gorsel: "19-cajun-klasik-sepet-menu.webp", icerik: ["6 PARÇA TAVUK", "PATATES", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
   "20": { ad: ["CAJUN KLASİK", "KANAT MENÜ"],   fiyat: "250", gorsel: "20-cajun-klasik-kanat-menu.webp", icerik: ["10 TEK KANAT", "PATATES", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
-  "21": { ad: ["CAJUN 2'Lİ", "KANAT MENÜ"],     fiyat: "450", gorsel: "21-cajun-2li-kanat-menu.webp", icerik: ["20 TEK KANAT", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] },
   "57": { ad: ["CAJUN KLASİK <i>ACILI</i>", "KANAT MENÜ"], fiyat: "325", gorsel: "57-cajun-klasik-acili-kanat-menu.webp", icerik: ["10 TEK KANAT", "PATATES", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
+  "21": { ad: ["CAJUN 2'Lİ", "KANAT MENÜ"],     fiyat: "450", gorsel: "21-cajun-2li-kanat-menu.webp", icerik: ["20 TEK KANAT", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] },
   "47": { ad: ["STOP ET", "MENÜ"],              fiyat: "300", gorsel: "47-stop-et-menu.webp", icerik: ["BURGER KÖFTESİ", "MARUL", "TURŞU", "PANELENMİŞ PEYNİR", "SOSLAR", "PATATES", "İÇECEK"] },
-  "22": { ad: ["CAJUN LÜKS", "KOVA"],           fiyat: "425", gorsel: "22-cajun-luks-kova.webp", icerik: ["10 TEK KANAT", "5 PARÇA TAVUK", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "İÇECEK"] }
+  "22": { ad: ["CAJUN LÜKS", "KOVA"],           fiyat: "425", gorsel: "22-cajun-luks-kova.webp", icerik: ["10 TEK KANAT", "5 PARÇA TAVUK", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "İÇECEK"] },
+  "27": { ad: ["CAJUN", "KANAT"],               fiyat: "80",  gorsel: "27-6-adet-kanat.webp", icerik: ["6 TEK KANAT"] },
+  "25": { ad: ["TAVUK", "PARÇASI"],             fiyat: "50",  gorsel: "25-3-adet-tavuk-parcasi.webp", icerik: ["3 ADET"] },
+  "28": { ad: ["CAJUN", "NUGGET"],              fiyat: "40",  gorsel: "28-3-adet-nugget.webp", icerik: ["3 ADET"] },
+  "26": { ad: ["SOĞAN", "HALKASI"],             fiyat: "20",  gorsel: "26-3-adet-sogan-halkasi.webp", icerik: ["3 ADET"] },
+  "56": { ad: ["PEYNİR", "ÇUBUĞU"],             fiyat: "50",  gorsel: "56-3-adet-peynir-cubugu.webp", icerik: ["3 ADET"] },
+  "23": { ad: ["BÜYÜK BOY", "PATATES"],         fiyat: "90",  gorsel: "23-buyuk-boy-patates.webp", icerik: [] }
 };
+// KAÇLI DÜZEN: 6 ya da 4. Bütün ekranlar (3 hariç) bu sayıyla değişir. Yayına almadan bakmak için adrese ?duzen=4 ekle.
+var DUZEN = 6;
 // Ekran -> sayfalar. 4 ürünlü sayfa 2x2, 6 ürünlü sayfa 3x2, 3 ürünlü sayfa alt alta dizilir. Bir ekranda birden çok sayfa varsa DONUS_SANIYE'de bir sırayla döner.
-var EKRANLAR = {
+var EKRAN3 = { sol: "57", video: "kanat-tanitim-1", sag: "21" };   // üç dikey bölme: menü | video | menü (iki düzende de aynı)
+var EKRANLAR_6 = {
+  "1": [["01", "02", "03", "04", "05", "06"]],
+  "2": [["47", "07", "08", "19", "20", "22"]],
+  "3": EKRAN3,
+  "4": [["14", "15", "17", "13", "16", "18"]],
+  "5": [["27", "25", "28", "26", "56", "23"]]   // yan lezzetler
+};
+var EKRANLAR_4 = {
   "1": [["01", "02", "03", "04"]],
   "2": [["47", "07", "08", "19"]],
-  "3": { sol: "57", video: "kanat-tanitim-1", sag: "21" },   // üç dikey bölme: menü | video | menü
-  "4": [["14", "15", "17", "13", "16", "18"]],
+  "3": EKRAN3,
+  "4": [["13", "15", "17", "18"]],
   "5": [["20", "22", "05", "06"]]
 };
+var SECILI = (location.search.match(/duzen=([46])/) || [])[1] || DUZEN;
+var EKRANLAR = SECILI == 4 ? EKRANLAR_4 : EKRANLAR_6;
 var DONUS_SANIYE = 12;
-// Tasarım sürümü: 4 (yalnız görünüm değişince artır; TV'ler bu dosya değişince yenilenir)
+// Tasarım sürümü: 5 (yalnız görünüm değişince artır; TV'ler bu dosya değişince yenilenir)
