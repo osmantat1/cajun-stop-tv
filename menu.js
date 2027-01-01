@@ -1,10 +1,10 @@
 // FİYAT / AD GÜNCELLEME: yalnız bu dosyayı düzenle. TV'ler 10 dakika içinde kendiliğinden yenilenir.
 // ad: iki satır [üst, alt]; fiyat: TL, yalnız rakam; gorsel: img/ klasöründeki dosya; icerik: adın altındaki kısa liste (boş olabilir).
 var URUNLER = {
-  "01": { ad: ["CAJUN KLASİK", "MENÜ"],         fiyat: "275", gorsel: "01-cajun-klasik-menu.webp", icerik: ["TAVUK BURGER", "PATATES", "2 TAVUK PARÇASI", "2 PEYNİR ÇUBUĞU", "2 SOĞAN HALKASI", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
-  "02": { ad: ["CAJUN KLASİK", "DÜRÜM MENÜ"],   fiyat: "275", gorsel: "02-cajun-klasik-durum-menu.webp", icerik: ["CAJUN TAVUK DÜRÜM", "PATATES", "2 TAVUK PARÇASI", "2 PEYNİR ÇUBUĞU", "2 SOĞAN HALKASI", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
-  "03": { ad: ["CAJUN DOYURAN", "MENÜ"],        fiyat: "325", gorsel: "03-cajun-doyuran-menu.webp", icerik: ["TAVUK BURGER", "PATATES", "5 TEK KANAT", "2 TAVUK PARÇASI", "2 PEYNİR ÇUBUĞU", "2 SOĞAN HALKASI", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
-  "04": { ad: ["CAJUN 2'Lİ", "KLASİK MENÜ"],    fiyat: "450", gorsel: "04-cajun-2li-klasik-menu.webp", icerik: ["2 TAVUK BURGER", "4 TAVUK PARÇASI", "4 PEYNİR ÇUBUĞU", "4 SOĞAN HALKASI", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] },
+  "01": { ad: ["CAJUN KLASİK", "MENÜ"],         fiyat: "275", gorsel: "01-cajun-klasik-menu.webp", icerik: ["TAVUK BURGER", "PATATES", "2 TAVUK PARÇASI", "4 SOĞAN HALKASI", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
+  "02": { ad: ["CAJUN KLASİK", "DÜRÜM MENÜ"],   fiyat: "275", gorsel: "02-cajun-klasik-durum-menu.webp", icerik: ["CAJUN TAVUK DÜRÜM", "PATATES", "2 TAVUK PARÇASI", "4 SOĞAN HALKASI", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
+  "03": { ad: ["CAJUN DOYURAN", "MENÜ"],        fiyat: "325", gorsel: "03-cajun-doyuran-menu.webp", icerik: ["TAVUK BURGER", "PATATES", "5 TEK KANAT", "2 TAVUK PARÇASI", "4 SOĞAN HALKASI", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
+  "04": { ad: ["CAJUN 2'Lİ", "KLASİK MENÜ"],    fiyat: "450", gorsel: "04-cajun-2li-klasik-menu.webp", icerik: ["2 TAVUK BURGER", "4 TAVUK PARÇASI", "8 SOĞAN HALKASI", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] },
   "05": { ad: ["CAJUN 4'LÜ", "KLASİK MENÜ"],    fiyat: "600", gorsel: "05-cajun-4lu-klasik-menu.webp", icerik: ["4 TAVUK BURGER", "BÜYÜK PATATES", "8 NUGGET", "8 SOĞAN HALKASI", "4 KETÇAP & 4 MAYONEZ", "4 GURME SOS", "1 LT İÇECEK"] },
   "06": { ad: ["CAJUN 4'LÜ", "KARIŞIK MENÜ"],   fiyat: "600", gorsel: "06-cajun-4lu-karisik-menu.webp", icerik: ["2 TAVUK BURGER", "2 CAJUN TAVUK DÜRÜM", "BÜYÜK PATATES", "8 NUGGET", "8 SOĞAN HALKASI", "4 KETÇAP & 4 MAYONEZ", "4 GURME SOS", "1 LT İÇECEK"] },
   "07": { ad: ["CAJUN ET", "MENÜ"],             fiyat: "300", gorsel: "07-cajun-etli-menu.webp", icerik: ["BURGER KÖFTESİ", "PATATES", "3 SOS", "İÇECEK"] },
