@@ -10,6 +10,10 @@ Samsung TV tarayıcısında tam ekran açılan menü ekranları (16:9, ekran ba�
 Yalnız `menu.js` düzenlenir; `netlify deploy --prod --dir . --site 0307eafb-d1b6-4d3f-a70b-7a677e4d2dc3` ile yayına alınır, GitHub'a da pushlanır. Açık TV'ler 10 dakika içinde kendiliğinden yenilenir.
 İnternet kesilirse son menü ekranda kalır (service worker önbelleği).
 
+## Videolu ekran (3. ekran)
+`menu.js` içinde `"3": { sol, video, sag }`: yanlarda dikey menü, ortada sessiz dönen 9:16 video.
+Videoyu değiştirirken `video/` klasörüne YENİ adla `.mp4` (H.264, 720x1280, sessiz) + aynı adlı `.jpg` koy; TV eski adı önbellekten oynatır.
+
 ## İlgili sistemler
 - [../cajun-stop/](../cajun-stop/) — ana proje (görseller `cut_v4/_foto`, PNG sürümü `04-Dukkan-TV/`)
 - Proje notu: `_Knowledge/Projeler/cajun-stop.md`

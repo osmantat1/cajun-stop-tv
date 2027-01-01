@@ -22,10 +22,38 @@
       (u.icerik && u.icerik.length ? '<div class="icerik' + (u.icerik.join("").length > 70 ? " uzun" : "") + '">' + u.icerik.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" : "") + "</div>" +
       '<div class="fiyat"><span>' + u.fiyat + "<small>₺</small></span></div></div>";
   }
-  var sayfalar = EKRANLAR[no].map(function (p) { return p.filter(function (id) { return URUNLER[id]; }); }), html = "";   // tanımsız ürün atlanır
+  // dikey menü paneli (videolu ekranın yanları)
+  function panel(id) {
+    var u = URUNLER[id], ic = u.icerik || [], vurgu = /^\d+ /.test(ic[0] || "") ? ic[0].match(/^(\d+) (.*)$/) : null;
+    return '<div class="panel"><div class="p-ad">' + u.ad[0] + "<b>" + u.ad[1] + "</b></div>" +
+      '<div class="p-img"><img src="' + KOK + "img/" + u.gorsel + '">' +
+      (vurgu ? '<div class="p-rozet"><b>' + vurgu[1] + "</b>" + vurgu[2] + "</div>" : "") + "</div>" +
+      '<div class="p-icerik">' + (vurgu ? ic.slice(1) : ic).map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" +
+      '<div class="p-fiyat">' + u.fiyat + "<small>₺</small></div></div>";
+  }
+  function videoKur(ad) {
+    var v = sahne.querySelector("video"), yol = KOK + "video/" + ad + ".mp4", yedek = false;
+    v.muted = true;
+    function oynat() { var p = v.play(); if (p && p["catch"]) p["catch"](function () {}); }
+    function dogrudan() { if (!yedek) { yedek = true; v.src = yol; oynat(); } }
+    v.addEventListener("canplay", oynat);
+    v.addEventListener("error", dogrudan);
+    // tek sefer indirilip bellekten döner: her turda veri harcamaz, internet kesilse de sürer
+    var x = new XMLHttpRequest();
+    x.open("GET", yol); x.responseType = "blob";
+    x.onload = function () { if (x.status === 200) { v.src = URL.createObjectURL(x.response); oynat(); } else dogrudan(); };
+    x.onerror = dogrudan;
+    x.send();
+    setInterval(function () { if (v.paused) oynat(); }, 5000);   // TV tarayıcısı durdurursa yeniden başlat
+  }
+  var duzen = EKRANLAR[no], videolu = !!duzen.video;
+  var sayfalar = videolu ? [] : duzen.map(function (p) { return p.filter(function (id) { return URUNLER[id]; }); }), html = "";   // tanımsız ürün atlanır
   for (var i = 0; i < sayfalar.length; i++)
     html += '<div class="sayfa' + (i ? "" : " acik") + '">' + sayfalar[i].map(satir).join("") + "</div>";
+  if (videolu) html = '<div class="uclu">' + panel(duzen.sol) +
+    '<div class="video"><video muted autoplay loop playsinline poster="' + KOK + "video/" + duzen.video + '.jpg"></video></div>' + panel(duzen.sag) + "</div>";
   sahne.innerHTML = html;
+  if (videolu) videoKur(duzen.video);
 
   if (sayfalar.length > 1) {
     var el = sahne.querySelectorAll(".sayfa"), s = 0;
