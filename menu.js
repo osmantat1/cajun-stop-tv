@@ -27,8 +27,8 @@ var EKRANLAR = {
   "1": [["01", "02", "03", "04"]],
   "2": [["47", "07", "08", "19"]],
   "3": { sol: "57", video: "kanat-tanitim-1", sag: "21" },   // üç dikey bölme: menü | video | menü
-  "4": [["13", "15", "17", "18"]],
+  "4": [["14", "15", "17", "13", "16", "18"]],
   "5": [["20", "22", "05", "06"]]
 };
 var DONUS_SANIYE = 12;
-// Tasarım sürümü: 3 (yalnız görünüm değişince artır; TV'ler bu dosya değişince yenilenir)
+// Tasarım sürümü: 4 (yalnız görünüm değişince artır; TV'ler bu dosya değişince yenilenir)

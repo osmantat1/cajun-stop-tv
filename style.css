@@ -71,3 +71,20 @@ body{font-family:Barlow,sans-serif}
 .k-icerik.cok{font-size:30px;line-height:34px;margin-bottom:14px}
 .k-icerik.cok+.k-fiyat{font-size:108px}
 .k-icerik.cok+.k-fiyat small{font-size:72px}
+/* altılı ekran: 3 x 2 */
+.altili{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-wrap:wrap}
+.altili:before,.altili:after{content:"";position:absolute;z-index:3}
+.altili:before{left:637px;top:0;width:634px;height:1080px;border:solid #fff;border-width:0 6px}
+.altili:after{left:0;top:537px;width:1920px;height:6px;background:#fff}
+.altili .kutu{width:640px}
+.altili .kutu:nth-child(3),.altili .kutu:nth-child(odd){background:none}
+.altili .kutu:nth-child(even){background:rgba(140,45,0,.16)}
+.altili .k-ad{width:640px;top:20px;height:70px;line-height:70px}
+.altili .k-img{left:16px;top:112px;width:348px;height:400px}
+.altili .k-img:before{left:14px;top:40px;width:320px;height:320px;box-shadow:0 0 0 9px rgba(255,255,255,.22)}
+.altili .k-img img{max-width:348px;max-height:330px}
+.altili .k-sag{left:376px;top:112px;width:244px;height:400px}
+.altili .k-icerik{font-size:31px;line-height:1.28;letter-spacing:.5px;margin-bottom:22px}
+.altili .k-icerik span:before{width:9px;height:9px;margin-right:9px}
+.altili .k-fiyat{width:240px;border-radius:20px;font-size:102px;padding:2px 0 9px}
+.altili .k-fiyat small{font-size:64px;margin-left:4px}
