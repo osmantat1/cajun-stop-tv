@@ -1,6 +1,6 @@
 # Cajun Stop · Dükkan TV Menü Ekranları
 
-Samsung TV tarayıcısında tam ekran açılan menü ekranları (16:9, ekranlar kategoriye göre: 1 tavuk, 2 et, 3 kova & sepet + video, 4 ekonomik, 5 yan lezzetler).
+Samsung TV tarayıcısında tam ekran açılan menü ekranları (16:9, ekranlar kategoriye göre: 1 yan lezzetler, 2 et, 3 kova & sepet + video, 4 tavuk, 5 ekonomik).
 
 ## Adresler
 - Ekran seçimi: `https://cajun.osmantat.com.tr/` (Netlify; yedek: osmantat1.github.io/cajun-stop-tv)

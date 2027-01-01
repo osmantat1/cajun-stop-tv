@@ -25,7 +25,7 @@ var URUNLER = {
   "25": { ad: ["3'LÜ TAVUK", "PARÇASI"],        fiyat: "80",  gorsel: "25-3-adet-tavuk-parcasi.webp", icerik: ["3 ADET"] },
   "58": { ad: ["6'LI TAVUK", "PARÇASI"],        fiyat: "150", gorsel: "58-6-adet-tavuk-parcasi.webp", icerik: ["6 ADET"] },
   "28": { ad: ["CAJUN", "NUGGET"],              fiyat: "50",  gorsel: "28-3-adet-nugget.webp", icerik: ["3 ADET"] },
-  "26": { ad: ["SOĞAN", "HALKASI"],             fiyat: "20",  gorsel: "26-3-adet-sogan-halkasi.webp", icerik: ["3 ADET"] },
+  "26": { ad: ["SOĞAN", "HALKASI"],             fiyat: "30",  gorsel: "26-5-adet-sogan-halkasi.webp", icerik: ["5 ADET"] },
   "56": { ad: ["PEYNİR", "ÇUBUĞU"],             fiyat: "50",  gorsel: "56-3-adet-peynir-cubugu.webp", icerik: ["3 ADET"] },
   "23": { ad: ["BÜYÜK BOY", "PATATES"],         fiyat: "90",  gorsel: "23-buyuk-boy-patates.webp", icerik: [] },
   "24": { ad: ["KÜÇÜK BOY", "PATATES"],         fiyat: "40",  gorsel: "24-100gr-patates.webp", icerik: [] }
@@ -34,18 +34,18 @@ var URUNLER = {
 var DUZEN = 6;
 // Ekran -> sayfalar. 4 ürünlü sayfa 2x2, 6 ürünlü 3x2, 8 ürünlü 4x2, 3 ürünlü alt alta dizilir; { panel: [3 ürün] } yan yana üç dikey bölme. Bir ekranda birden çok sayfa varsa DONUS_SANIYE'de bir sırayla döner.
 var EKRANLAR_6 = {
-  "1": [["01", "02", "03", "04", "05", "06"]],                                             // tavuk menüler
-  "2": { panel: ["07", "08", "47"] },                                                       // et menüler
-  "3": { ust: ["19", "20", "57"], alt: ["21", "22"], video: "kanat-tanitim-1" },            // kova & sepet: solda 3 + 2 ürün, sağda video
-  "4": [["14", "15", "17", "13", "16", "18"]],                                             // ekonomik menüler
-  "5": [["58", "25", "27", "28", "26", "56", "23", "24"]]                                  // yan lezzetler
+  "1": [["58", "25", "27", "28", "26", "56", "23", "24"]],                       // yan lezzetler
+  "2": { panel: ["07", "08", "47"] },                                            // et menüler
+  "3": { ust: ["19", "20", "57"], alt: ["21", "22"], video: "kanat-tanitim-1" }, // kova & sepet: solda 3 + 2 ürün, sağda video
+  "4": [["01", "02", "03", "04", "05", "06"]],                                   // tavuk menüler
+  "5": [["14", "15", "17", "13", "16", "18"]]                                    // ekonomik menüler
 };
 var EKRANLAR_4 = {
-  "1": [["01", "02", "03", "04"]],
+  "1": [["20", "22", "05", "06"]],
   "2": [["47", "07", "08", "19"]],
   "3": { sol: "57", video: "kanat-tanitim-1", sag: "21" },   // üç dikey bölme: menü | video | menü
-  "4": [["13", "15", "17", "18"]],
-  "5": [["20", "22", "05", "06"]]
+  "4": [["01", "02", "03", "04"]],
+  "5": [["13", "15", "17", "18"]]
 };
 var SECILI = (location.search.match(/duzen=([46])/) || [])[1] || DUZEN;
 var EKRANLAR = SECILI == 4 ? EKRANLAR_4 : EKRANLAR_6;
