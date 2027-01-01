@@ -1,6 +1,6 @@
 # Cajun Stop · Dükkan TV Menü Ekranları
 
-Samsung TV tarayıcısında tam ekran açılan menü ekranları (16:9, ekran başına 3x2 düzende 6 ya da 2x2 düzende 4 ürün; 3. ekran videolu).
+Samsung TV tarayıcısında tam ekran açılan menü ekranları (16:9, ekranlar kategoriye göre: 1 tavuk, 2 et, 3 kova & sepet + video, 4 ekonomik, 5 yan lezzetler).
 
 ## Adresler
 - Ekran seçimi: `https://cajun.osmantat.com.tr/` (Netlify; yedek: osmantat1.github.io/cajun-stop-tv)
@@ -11,11 +11,11 @@ Yalnız `menu.js` düzenlenir; `netlify deploy --prod --dir . --site 0307eafb-d1
 İnternet kesilirse son menü ekranda kalır (service worker önbelleği).
 
 ## 6'lı / 4'lü düzen
-`menu.js` içinde `var DUZEN = 6;` satırını `4` yapıp yayına al: 1, 2, 4 ve 5. ekranlar 4'lü düzene döner (listeler `EKRANLAR_6` ve `EKRANLAR_4`).
+`menu.js` içinde `var DUZEN = 6;` satırını `4` yapıp yayına al: bütün ekranlar eski 4'lü düzene döner (listeler `EKRANLAR_6` ve `EKRANLAR_4`).
 Yayını değiştirmeden bakmak için adrese `?duzen=4` ya da `?duzen=6` ekle.
 
 ## Videolu ekran (3. ekran)
-`menu.js` içinde `"3": { sol, video, sag }`: yanlarda dikey menü, ortada sessiz dönen 9:16 video.
+`menu.js` içinde 6'lı düzende `"3": { ust, alt, video }` (solda 3 + 2 ürün, sağda 9:16 video), 4'lü düzende `{ sol, video, sag }`. Video sessiz döner.
 Videoyu değiştirirken `video/` klasörüne YENİ adla `.mp4` (H.264, 720x1280, sessiz) + aynı adlı `.jpg` koy; TV eski adı önbellekten oynatır.
 
 ## İlgili sistemler

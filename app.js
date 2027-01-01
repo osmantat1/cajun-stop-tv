@@ -54,12 +54,25 @@
       (ic.length ? '<div class="k-icerik' + (ic.length > 6 ? " cok" : ic.length > 5 ? " orta" : "") + '">' + ic.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" : "") +
       '<div class="k-fiyat">' + u.fiyat + "<small>₺</small></div></div></div>";
   }
+  // dar dikey kutu: ad üstte iki satır, görsel ortada, içerik ve fiyat altta
+  function dik(id) {
+    var u = URUNLER[id], ic = u.icerik || [], adet = ic.length === 1 && ic[0].match(/^(\d+) (.*)$/);   // tek satır "3 ADET" ise rozet olur
+    return '<div class="dik"><div class="d-ad"><span>' + u.ad[0] + "</span><br><span>" + u.ad[1] + "</span></div>" +
+      '<div class="d-img"><img src="' + KOK + "img/" + u.gorsel + '">' + (adet ? '<div class="d-rozet"><b>' + adet[1] + "</b>ADET</div>" : "") + "</div>" +
+      '<div class="d-alt">' + (ic.length && !adet ? '<div class="d-icerik">' + ic.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" : "") +
+      '<div class="d-fiyat">' + u.fiyat + "<small>₺</small></div></div></div>";
+  }
   function sigdir() {   // uzun adı kutuya sığana kadar küçült
     var ad = sahne.querySelectorAll(".k-ad span");
     for (var i = 0; i < ad.length; i++) {
       var p = 78; ad[i].style.fontSize = p + "px";
       var en = ad[i].parentNode.offsetWidth - 70;
       while (ad[i].offsetWidth > en && p > 30) ad[i].style.fontSize = --p + "px";
+    }
+    var da = sahne.querySelectorAll(".d-ad");
+    for (var m = 0; m < da.length; m++) {
+      var d = 56, s1 = da[m].children[0], s2 = da[m].children[2], g = da[m].clientWidth; da[m].style.fontSize = d + "px";
+      while (Math.max(s1.offsetWidth, s2.offsetWidth) > g && d > 30) da[m].style.fontSize = --d + "px";
     }
     var ic = sahne.querySelectorAll(".altili .k-icerik");   // altılıda uzun içerik: en uzun satır ve toplam yükseklik sığana kadar küçült
     for (var j = 0; j < ic.length; j++) {
@@ -68,12 +81,15 @@
     }
   }
   var duzen = EKRANLAR[no], videolu = !!duzen.video;
-  var sayfalar = videolu ? [] : duzen.map(function (p) { return p.filter(function (id) { return URUNLER[id]; }); }), html = "";   // tanımsız ürün atlanır
+  var sayfalar = videolu || duzen.panel ? [] : duzen.map(function (p) { return p.filter(function (id) { return URUNLER[id]; }); }), html = "";   // tanımsız ürün atlanır
   for (var i = 0; i < sayfalar.length; i++)
-    html += '<div class="sayfa' + (i ? "" : " acik") + '">' + (sayfalar[i].length === 4 || sayfalar[i].length === 6 ?
+    html += '<div class="sayfa' + (i ? "" : " acik") + '">' + (sayfalar[i].length === 8 ? '<div class="sekizli">' + sayfalar[i].map(dik).join("") + "</div>" : sayfalar[i].length === 4 || sayfalar[i].length === 6 ?
       '<div class="' + (sayfalar[i].length === 6 ? "altili" : "dortlu") + '">' + sayfalar[i].map(kutu).join("") + "</div>" : sayfalar[i].map(satir).join("")) + "</div>";
-  if (videolu) html = '<div class="uclu">' + panel(duzen.sol, "sol") +
-    '<div class="video"><video muted autoplay loop playsinline poster="' + KOK + "video/" + duzen.video + '.jpg"></video></div>' + panel(duzen.sag, "sag") + "</div>";
+  var videoKutu = '<div class="video"><video muted autoplay loop playsinline poster="' + KOK + "video/" + duzen.video + '.jpg"></video></div>';
+  if (duzen.panel) html = '<div class="uclu ucmenu">' + duzen.panel.map(function (id) { return panel(id, "orta"); }).join("") + "</div>";
+  else if (duzen.ust) html = '<div class="kova"><div class="ust">' + duzen.ust.map(dik).join("") + '</div><div class="alt altili">' + duzen.alt.map(kutu).join("") + "</div>" + videoKutu + "</div>";
+  else if (videolu) html = '<div class="uclu">' + panel(duzen.sol, "sol") +
+    videoKutu + panel(duzen.sag, "sag") + "</div>";
   sahne.innerHTML = html;
   if (videolu) videoKur(duzen.video);
   sigdir();
