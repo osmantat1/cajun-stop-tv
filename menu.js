@@ -22,7 +22,7 @@ var URUNLER = {
   "47": { ad: ["STOP ET", "MENÜ"],              fiyat: "300", gorsel: "47-stop-et-menu.webp", icerik: ["BURGER KÖFTESİ", "MARUL", "TURŞU", "PANELENMİŞ PEYNİR", "SOSLAR", "PATATES", "İÇECEK"] },
   "22": { ad: ["CAJUN LÜKS", "KOVA"],           fiyat: "425", gorsel: "22-cajun-luks-kova.webp", icerik: ["10 TEK KANAT", "5 PARÇA TAVUK", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "İÇECEK"] }
 };
-// Ekran -> sayfalar. 4 ürünlü sayfa 2x2, 3 ürünlü sayfa alt alta dizilir. Bir ekranda birden çok sayfa varsa DONUS_SANIYE'de bir sırayla döner.
+// Ekran -> sayfalar. 4 ürünlü sayfa 2x2, 6 ürünlü sayfa 3x2, 3 ürünlü sayfa alt alta dizilir. Bir ekranda birden çok sayfa varsa DONUS_SANIYE'de bir sırayla döner.
 var EKRANLAR = {
   "1": [["01", "02", "03", "04"]],
   "2": [["47", "07", "08", "19"]],
