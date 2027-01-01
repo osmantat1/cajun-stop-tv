@@ -15,7 +15,7 @@ Yalnız `menu.js` düzenlenir; `netlify deploy --prod --dir . --site 0307eafb-d1
 Yayını değiştirmeden bakmak için adrese `?duzen=4` ya da `?duzen=6` ekle.
 
 ## Videolu ekran (3. ekran)
-`menu.js` içinde 6'lı düzende `"3": { ust, alt, video }` (solda 3 + 2 ürün, sağda 9:16 video), 4'lü düzende `{ sol, video, sag }`. Video sessiz döner.
+`menu.js` içinde 6'lı düzende `"3": { ust, alt, video }` (solda 3 + 3 ürün; sıralar 2 ya da 3 ürün alır, sağda 9:16 video), 4'lü düzende `{ sol, video, sag }`. Video sessiz döner.
 Videoyu değiştirirken `video/` klasörüne YENİ adla `.mp4` (H.264, 720x1280, sessiz) + aynı adlı `.jpg` koy; TV eski adı önbellekten oynatır.
 
 ## İlgili sistemler

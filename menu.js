@@ -19,6 +19,7 @@ var URUNLER = {
   "20": { ad: ["CAJUN KLASİK", "KANAT MENÜ"],   fiyat: "250", gorsel: "20-cajun-klasik-kanat-menu.webp", icerik: ["10 TEK KANAT", "PATATES", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
   "57": { ad: ["CAJUN KLASİK <i>ACILI</i>", "KANAT MENÜ"], fiyat: "325", gorsel: "57-cajun-klasik-acili-kanat-menu.webp", icerik: ["10 TEK KANAT", "PATATES", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
   "21": { ad: ["CAJUN 2'Lİ", "KANAT MENÜ"],     fiyat: "450", gorsel: "21-cajun-2li-kanat-menu.webp", icerik: ["20 TEK KANAT", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] },
+  "59": { ad: ["CAJUN 2'Lİ <i>ACILI</i>", "KANAT MENÜ"], fiyat: "550", gorsel: "59-cajun-2li-acili-kanat-menu.webp", icerik: ["20 TEK KANAT", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] },
   "47": { ad: ["STOP ET", "MENÜ"],              fiyat: "300", gorsel: "47-stop-et-menu.webp", icerik: ["BURGER KÖFTESİ", "MARUL", "TURŞU", "PANELENMİŞ PEYNİR", "SOSLAR", "PATATES", "İÇECEK"] },
   "22": { ad: ["CAJUN LÜKS", "KOVA"],           fiyat: "425", gorsel: "22-cajun-luks-kova.webp", icerik: ["10 TEK KANAT", "5 PARÇA TAVUK", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "İÇECEK"] },
   "27": { ad: ["CAJUN", "KANAT"],               fiyat: "100", gorsel: "27-6-adet-kanat.webp", icerik: ["6 TEK KANAT"] },
@@ -36,7 +37,7 @@ var DUZEN = 6;
 var EKRANLAR_6 = {
   "1": [["58", "25", "27", "28", "26", "56", "23", "24"]],                       // yan lezzetler
   "2": { panel: ["07", "08", "47"] },                                            // et menüler
-  "3": { ust: ["19", "20", "57"], alt: ["21", "22"], video: "kanat-tanitim-1" }, // kova & sepet: solda 3 + 2 ürün, sağda video
+  "3": { ust: ["19", "20", "57"], alt: ["21", "22", "59"], video: "kanat-tanitim-1" }, // kova & sepet: solda 3 + 3 ürün, sağda video
   "4": [["01", "02", "03", "04", "05", "06"]],                                   // tavuk menüler
   "5": [["14", "15", "17", "13", "16", "18"]]                                    // ekonomik menüler
 };
