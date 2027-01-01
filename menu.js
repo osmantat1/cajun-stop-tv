@@ -20,7 +20,7 @@ var URUNLER = {
   "21": { ad: ["CAJUN 2'Lİ", "KANAT MENÜ"],     fiyat: "450", gorsel: "21-cajun-2li-kanat-menu.webp", icerik: ["20 TEK KANAT", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] },
   "57": { ad: ["CAJUN KLASİK <i>ACILI</i>", "KANAT MENÜ"], fiyat: "325", gorsel: "57-cajun-klasik-acili-kanat-menu.webp", icerik: ["10 TEK KANAT", "PATATES", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
   "47": { ad: ["STOP ET", "MENÜ"],              fiyat: "300", gorsel: "47-stop-et-menu.webp", icerik: ["BURGER KÖFTESİ", "MARUL", "TURŞU", "PANELENMİŞ PEYNİR", "SOSLAR", "PATATES", "İÇECEK"] },
-  "22": { ad: ["CAJUN LÜKS", "KOVA"],           fiyat: "425", gorsel: "22-cajun-luks-kova.webp", icerik: ["10 TEK KANAT", "5 PARÇA TAVUK", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] }
+  "22": { ad: ["CAJUN LÜKS", "KOVA"],           fiyat: "425", gorsel: "22-cajun-luks-kova.webp", icerik: ["10 TEK KANAT", "5 PARÇA TAVUK", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "İÇECEK"] }
 };
 // Ekran -> sayfalar. 4 ürünlü sayfa 2x2, 3 ürünlü sayfa alt alta dizilir. Bir ekranda birden çok sayfa varsa DONUS_SANIYE'de bir sırayla döner.
 var EKRANLAR = {
