@@ -18,15 +18,17 @@ var URUNLER = {
   "19": { ad: ["CAJUN KLASİK", "SEPET MENÜ"],   fiyat: "225", gorsel: "19-cajun-klasik-sepet-menu.webp", icerik: ["6 PARÇA TAVUK", "PATATES", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
   "20": { ad: ["CAJUN KLASİK", "KANAT MENÜ"],   fiyat: "250", gorsel: "20-cajun-klasik-kanat-menu.webp", icerik: ["10 TEK KANAT", "PATATES", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
   "21": { ad: ["CAJUN 2'Lİ", "KANAT MENÜ"],     fiyat: "450", gorsel: "21-cajun-2li-kanat-menu.webp", icerik: ["20 TEK KANAT", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] },
+  "57": { ad: ["CAJUN KLASİK <i>ACILI</i>", "KANAT MENÜ"], fiyat: "325", gorsel: "57-cajun-klasik-acili-kanat-menu.webp", icerik: ["10 TEK KANAT", "PATATES", "KETÇAP & MAYONEZ", "1 GURME SOS", "İÇECEK"] },
   "47": { ad: ["STOP ET", "MENÜ"],              fiyat: "300", gorsel: "47-stop-et-menu.webp", icerik: ["BURGER KÖFTESİ", "MARUL", "TURŞU", "PANELENMİŞ PEYNİR", "SOSLAR", "PATATES", "İÇECEK"] },
   "22": { ad: ["CAJUN LÜKS", "KOVA"],           fiyat: "425", gorsel: "22-cajun-luks-kova.webp", icerik: ["10 TEK KANAT", "5 PARÇA TAVUK", "PATATES", "2 KETÇAP & 2 MAYONEZ", "2 GURME SOS", "1 LT İÇECEK"] }
 };
-// Ekran -> sayfalar. Bir ekranda birden çok sayfa varsa DONUS_SANIYE'de bir sırayla döner.
+// Ekran -> sayfalar. 4 ürünlü sayfa 2x2, 3 ürünlü sayfa alt alta dizilir. Bir ekranda birden çok sayfa varsa DONUS_SANIYE'de bir sırayla döner.
 var EKRANLAR = {
-  "1": [["13", "02", "06"]],
-  "2": [["47", "07", "08"]],
-  "3": { sol: "20", video: "kanat-tanitim-1", sag: "21" },   // üç dikey bölme: menü | video | menü
-  "4": [["15", "17", "18"]],
-  "5": [["20", "21", "22"]]
+  "1": [["01", "02", "03", "04"]],
+  "2": [["47", "07", "08", "19"]],
+  "3": { sol: "57", video: "kanat-tanitim-1", sag: "21" },   // üç dikey bölme: menü | video | menü
+  "4": [["13", "15", "17", "18"]],
+  "5": [["20", "22", "05", "06"]]
 };
 var DONUS_SANIYE = 12;
+// Tasarım sürümü: 3 (yalnız görünüm değişince artır; TV'ler bu dosya değişince yenilenir)

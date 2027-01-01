@@ -29,18 +29,45 @@ body{font-family:Barlow,sans-serif}
 
 /* videolu ekran: menü | 9:16 video | menü */
 .uclu{position:absolute;left:0;top:0;width:100%;height:100%;display:flex}
-.video{width:608px;height:1080px;flex:none;background:#1a0d04;position:relative;z-index:2;box-shadow:0 0 0 6px #fff,0 0 50px rgba(80,30,0,.55)}
-.video video{display:block;width:100%;height:100%;object-fit:cover}
-.panel{width:656px;height:1080px;flex:none;display:flex;flex-direction:column;align-items:center;padding:38px 40px 46px;overflow:hidden}
-.p-ad{text-align:center;white-space:nowrap;color:#fff;font-weight:900;font-style:italic;font-size:64px;line-height:1;letter-spacing:-1px;text-shadow:0 4px 0 #b44700}
-.p-ad b{display:block;font-size:100px;line-height:.98;letter-spacing:-2px}
-.p-img{position:relative;width:576px;height:520px;margin-top:14px;flex:none;display:flex;align-items:center;justify-content:center}
-.p-img:before{content:"";position:absolute;left:33px;top:5px;width:510px;height:510px;border-radius:50%;background:#fff3e2;box-shadow:0 0 0 14px rgba(255,255,255,.22)}
-.p-img img{position:relative;width:590px;flex:none;filter:drop-shadow(0 14px 16px rgba(90,30,0,.35))}
-.p-rozet{position:absolute;left:-14px;top:0;width:170px;height:170px;border-radius:50%;background:#ffc21a;color:#8a3200;text-align:center;font-weight:900;font-style:italic;font-size:25px;line-height:1;padding-top:26px;transform:rotate(-9deg);box-shadow:0 8px 0 #b44700}
-.p-rozet b{display:block;font-size:92px;line-height:.9;letter-spacing:-4px;margin-bottom:4px}
-.p-icerik{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:36px;line-height:1.35;letter-spacing:1px;color:#fff}
+.video{width:704px;height:1080px;flex:none;background:#1a0d04;position:relative;z-index:2;box-shadow:0 0 0 6px #fff,0 0 50px rgba(80,30,0,.55)}
+.video video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.panel{width:608px;height:1080px;flex:none;display:flex;flex-direction:column;align-items:center;padding:42px 20px 46px;overflow:hidden}
+.p-ad{text-align:center;white-space:nowrap;color:#fff;font-weight:900;font-style:italic;font-size:61px;line-height:1;letter-spacing:-1px;text-shadow:0 4px 0 #b44700}
+.p-ad i{color:#ffd633}
+.p-ad b{display:block;font-size:95px;line-height:.98;letter-spacing:-2px}
+.p-img{position:relative;width:560px;height:520px;margin-top:14px;flex:none;display:flex;align-items:flex-end;justify-content:center}
+.p-img:before{content:"";position:absolute;left:35px;top:20px;width:490px;height:490px;border-radius:50%;background:#fff3e2;box-shadow:0 0 0 14px rgba(255,255,255,.22)}
+.p-img img{position:relative;left:16px;width:520px;flex:none;filter:drop-shadow(0 14px 16px rgba(90,30,0,.35))}
+.p-rozet{position:absolute;left:-12px;top:-4px;width:150px;height:150px;border-radius:50%;background:#ffc21a;color:#8a3200;text-align:center;font-weight:900;font-style:italic;font-size:23px;line-height:1;padding-top:21px;transform:rotate(-9deg);box-shadow:0 8px 0 #b44700}
+/* rozetler ekranın dış köşelerinde, aynalı; ürünün üstüne binmez */
+.sag .p-img img{left:-16px}
+.sag .p-rozet{left:auto;right:-12px;transform:rotate(9deg)}
+.p-rozet b{display:block;font-size:82px;line-height:.9;letter-spacing:-4px;margin-bottom:4px}
+.p-icerik{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:35px;line-height:1.35;letter-spacing:1px;color:#fff}
 .p-icerik span{white-space:nowrap;margin:0 14px}
 .p-icerik span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffc21a;margin-right:11px;vertical-align:middle;position:relative;top:-3px}
 .p-fiyat{flex:none;width:500px;text-align:center;background:#fff;border-radius:26px;padding:2px 0 12px;box-shadow:0 10px 0 #b44700,0 18px 30px rgba(80,30,0,.25);font-weight:900;font-style:italic;font-size:170px;letter-spacing:-5px;color:#E85D00;line-height:1}
 .p-fiyat small{font-size:110px;margin-left:6px}
+/* dörtlü ekran: 2 x 2 */
+.dortlu{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-wrap:wrap}
+.dortlu:before,.dortlu:after{content:"";position:absolute;z-index:3;background:#fff}
+.dortlu:before{left:957px;top:0;width:6px;height:1080px}
+.dortlu:after{left:0;top:537px;width:1920px;height:6px}
+.kutu{position:relative;width:960px;height:540px;overflow:hidden}
+.kutu:nth-child(2),.kutu:nth-child(3){background:rgba(140,45,0,.16)}
+.k-ad{position:absolute;left:0;top:22px;width:960px;height:80px;line-height:80px;text-align:center}
+.k-ad span{display:inline-block;white-space:nowrap;color:#fff;font-weight:900;font-style:italic;font-size:78px;letter-spacing:-1px;text-shadow:0 4px 0 #b44700}
+.k-ad i{color:#ffd633}
+.k-img{position:absolute;left:24px;top:112px;width:490px;height:408px;display:flex;align-items:center;justify-content:center}
+.k-img:before{content:"";position:absolute;left:45px;top:4px;width:400px;height:400px;border-radius:50%;background:#fff3e2;box-shadow:0 0 0 11px rgba(255,255,255,.22)}
+.k-img img{position:relative;max-width:490px;max-height:396px;filter:drop-shadow(0 10px 12px rgba(90,30,0,.35))}
+.k-sag{position:absolute;left:534px;top:112px;width:396px;height:402px;display:flex;flex-direction:column;justify-content:center}
+.k-icerik{margin-bottom:20px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:36px;line-height:1.22;letter-spacing:1px;color:#fff}
+.k-icerik.orta{font-size:32px;line-height:1.2}
+.k-icerik span{display:block;white-space:nowrap}
+.k-icerik span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffc21a;margin-right:12px;vertical-align:middle;position:relative;top:-3px}
+.k-fiyat{flex:none;width:380px;text-align:center;background:#fff;border-radius:22px;padding:0 0 8px;box-shadow:0 8px 0 #b44700,0 14px 24px rgba(80,30,0,.25);font-weight:900;font-style:italic;font-size:132px;letter-spacing:-4px;color:#E85D00;line-height:1}
+.k-fiyat small{font-size:86px;margin-left:5px}
+.k-icerik.cok{font-size:30px;line-height:34px;margin-bottom:14px}
+.k-icerik.cok+.k-fiyat{font-size:108px}
+.k-icerik.cok+.k-fiyat small{font-size:72px}

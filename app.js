@@ -23,9 +23,9 @@
       '<div class="fiyat"><span>' + u.fiyat + "<small>₺</small></span></div></div>";
   }
   // dikey menü paneli (videolu ekranın yanları)
-  function panel(id) {
+  function panel(id, yon) {
     var u = URUNLER[id], ic = u.icerik || [], vurgu = /^\d+ /.test(ic[0] || "") ? ic[0].match(/^(\d+) (.*)$/) : null;
-    return '<div class="panel"><div class="p-ad">' + u.ad[0] + "<b>" + u.ad[1] + "</b></div>" +
+    return '<div class="panel ' + yon + '"><div class="p-ad">' + u.ad[0] + "<b>" + u.ad[1] + "</b></div>" +
       '<div class="p-img"><img src="' + KOK + "img/" + u.gorsel + '">' +
       (vurgu ? '<div class="p-rozet"><b>' + vurgu[1] + "</b>" + vurgu[2] + "</div>" : "") + "</div>" +
       '<div class="p-icerik">' + (vurgu ? ic.slice(1) : ic).map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" +
@@ -46,14 +46,32 @@
     x.send();
     setInterval(function () { if (v.paused) oynat(); }, 5000);   // TV tarayıcısı durdurursa yeniden başlat
   }
+  // dörtlü ekran kutusu (2 x 2)
+  function kutu(id) {
+    var u = URUNLER[id], ic = u.icerik || [];
+    return '<div class="kutu"><div class="k-ad"><span>' + u.ad.join(" ") + "</span></div>" +
+      '<div class="k-img"><img src="' + KOK + "img/" + u.gorsel + '"></div><div class="k-sag">' +
+      (ic.length ? '<div class="k-icerik' + (ic.length > 6 ? " cok" : ic.length > 5 ? " orta" : "") + '">' + ic.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" : "") +
+      '<div class="k-fiyat">' + u.fiyat + "<small>₺</small></div></div></div>";
+  }
+  function sigdir() {   // uzun adı kutuya sığana kadar küçült
+    var ad = sahne.querySelectorAll(".k-ad span");
+    for (var i = 0; i < ad.length; i++) {
+      var p = 78; ad[i].style.fontSize = p + "px";
+      while (ad[i].offsetWidth > 890 && p > 40) ad[i].style.fontSize = --p + "px";
+    }
+  }
   var duzen = EKRANLAR[no], videolu = !!duzen.video;
   var sayfalar = videolu ? [] : duzen.map(function (p) { return p.filter(function (id) { return URUNLER[id]; }); }), html = "";   // tanımsız ürün atlanır
   for (var i = 0; i < sayfalar.length; i++)
-    html += '<div class="sayfa' + (i ? "" : " acik") + '">' + sayfalar[i].map(satir).join("") + "</div>";
-  if (videolu) html = '<div class="uclu">' + panel(duzen.sol) +
-    '<div class="video"><video muted autoplay loop playsinline poster="' + KOK + "video/" + duzen.video + '.jpg"></video></div>' + panel(duzen.sag) + "</div>";
+    html += '<div class="sayfa' + (i ? "" : " acik") + '">' + (sayfalar[i].length === 4 ?
+      '<div class="dortlu">' + sayfalar[i].map(kutu).join("") + "</div>" : sayfalar[i].map(satir).join("")) + "</div>";
+  if (videolu) html = '<div class="uclu">' + panel(duzen.sol, "sol") +
+    '<div class="video"><video muted autoplay loop playsinline poster="' + KOK + "video/" + duzen.video + '.jpg"></video></div>' + panel(duzen.sag, "sag") + "</div>";
   sahne.innerHTML = html;
   if (videolu) videoKur(duzen.video);
+  sigdir();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
 
   if (sayfalar.length > 1) {
     var el = sahne.querySelectorAll(".sayfa"), s = 0;
